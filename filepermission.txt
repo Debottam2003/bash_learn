@@ -1,0 +1,59 @@
+r => read (4)
+w => write (2)
+x => execute (1)
+4 + 2 + 1 => 7
+
+rwx|rwx|rwx
+7 7 7
+
+owner | group | others
+A file or directory has permissions for owner, group and others.
+
+drwxrwxrwx <directoryname> (d for directory)
+-rwxrwxrwx <filename> (- for file)
+
+ls -l <filename/directoryname>
+
+root user
+normal users
+
+***
+1.File permissions are not applicable for root user, root user has all permissions.
+2.We can create users and groups and also can add users to groups.
+3.Everyone in a group has the particular level of permissions to files and directories.
+
+User and Group creation
+-----------------------
+sudo useradd -m <username>
+sudo passwd <username>
+sudo userdel -r <username>
+
+sudo groupadd <groupname>
+sudo groupdel <groupname>
+
+Add to a Group
+--------------
+sudo usermod -aG <groupnname> <username>
+
+Romve from a Group
+------------------
+sudo gpasswd -d <username> <groupnname>
+
+File permissions changing
+-------------------------
+By default on linux file has 644 and directory has 755 permission value.
+chmod 755 <filename/directoryname>
+chmod 644 <filename/directoryname>
+*chmod 777 <filename/directoryname> (Risky as everyone has all permissions read, write, execute)
+chmod +x <filename/directoryname>
+chmod -x <filename/directoryname>
+
+Change ownership
+----------------
+sudo chown <username> <filename/directoryname>
+
+*** Owner, group and others all of these different levels of access permission is existing because if some users want to have same level of
+access permission to some resource then they can be part a of group. If we change ownership everytime then multiple users cannot
+have the access permission at the same time and also if the same level of permission is for everyone then that is also not suitable
+because all of the users on the system can access the resource with same permission.
+So Owner, group and others all of these different levels of access permission exist to fullfill very important and specific need.
