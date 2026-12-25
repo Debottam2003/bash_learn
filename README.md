@@ -441,8 +441,8 @@ df -h
 
 ### `chmod` — change permissions
 ```bash
-chmod 644 file.txt
-chmod 755 program
+chmod 644 file.txt (filename)
+chmod 755 program (directoryname)
 ```
 Symbolic form:
 ```bash
@@ -484,6 +484,7 @@ w          # logged-in users and activity
 groups     # group memberships
 users      # logged-in usernames
 last       # login history
+whatis     # one line description about commands
 ```
 
 ---
@@ -494,6 +495,7 @@ last       # login history
 ```bash
 ps          # your processes
 ps -ef      # detailed
+ps -aux     # all running processes
 ```
 
 ### `top` — interactive process viewer
@@ -503,8 +505,9 @@ top
 
 ### `kill`
 ```bash
-kill 1234       # terminate a process
-kill -9 1234    # force termination
+kill 1234       # terminate a process (default is 15) SIGTERM
+kill -9 1234    # force termination SIGKILL
+kill -2 1234    # SIGINT or crtl + c
 ```
 
 ### `pgrep` / `pkill`
@@ -526,6 +529,7 @@ renice 10 -p 1234        # change priority of running process
 ```bash
 uname       # system info
 uname -a    # all system info
+uname -r    # active kernel version
 hostname    # machine hostname
 uptime      # system uptime
 date        # current date/time
@@ -592,7 +596,6 @@ tar -xzf archive.tar.gz
 ### `gzip` / `gunzip`
 ```bash
 gzip file.txt        # compress
-gzip -d file.txt.gz  # decompress
 gunzip file.txt.gz   # decompress
 ```
 
@@ -705,7 +708,7 @@ These are common Linux utilities, although their availability can vary more than
 ### `ping`
 ```bash
 ping example.com
-ping -c 4 example.com   # limit packets
+ping -c 3 example.com   # limit packets
 ```
 
 ### `hostname`
@@ -722,14 +725,21 @@ ip link     # show interfaces
 
 ### `ss` — show sockets
 ```bash
-ss
-ss -tuln    # listening TCP/UDP sockets
+sudo ss           
+sudo ss -tunap    # listening TCP/UDP sockets
 ```
 
 ### `curl`
 ```bash
 curl https://example.com
 curl -O https://example.com/file.txt   # download
+curl -fsL https://example.com/file.zip -o file.zip
+-O save file with original name
+-o save file with custom name
+-f fail on http erros
+-s Silent
+-S show errors
+-L Follor redirection
 ```
 
 ### `wget`
@@ -775,6 +785,8 @@ scp user@server:/tmp/file.txt .   # copy from remote
 ### `sftp` — interactive file transfer
 ```bash
 sftp user@server
+put <filename> #Sending
+get <filename> #Receiving
 ```
 > These require an SSH implementation to be installed.
 
